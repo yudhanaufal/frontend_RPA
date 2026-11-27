@@ -4,12 +4,13 @@ services:
       context: .
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
-        VITE_BASE_URL: ${VITE_BASE_URL:-/api}
+        VITE_BASE_URL: ${VITE_BASE_URL:-}
     container_name: rpa-frontend
     env_file:
       - .env
     environment:
       API_PROXY_TARGET: ${API_PROXY_TARGET}
+      UPLOADS_PROXY_TARGET: ${UPLOADS_PROXY_TARGET}
     ports:
       - "8080:80"
     restart: unless-stopped

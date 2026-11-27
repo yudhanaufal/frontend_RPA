@@ -1,5 +1,5 @@
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
-export const SERVER_URL = import.meta.env.VITE_BASE_URL || '/api'
+export const SERVER_URL = (import.meta.env.VITE_BASE_URL || '').replace(/\/+$/, '')
 
 export async function apiGet(endpoint) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`)
